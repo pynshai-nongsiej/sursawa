@@ -1,0 +1,13 @@
+/* Hide debug buttons */
+[id^="cascade-"], 
+[class^="cascade-"], 
+.cascade-buttons-container,
+button[onclick*="sendElement"],
+button[onclick*="sendConsoleErrors"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  z-index: -9999 !important;
+}

@@ -1,0 +1,54 @@
+# Disable directory listing
+Options -Indexes
+
+# Set default index file
+DirectoryIndex index.php
+
+# Enable URL rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Set the base directory (adjust this path if your site is in a subdirectory)
+    RewriteBase /
+    
+    # Remove any trailing slashes (except for the root)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+    
+    # Prevent direct access to sensitive directories
+    RewriteRule ^(app|config|core|db|includes|vendor) - [F,L]
+    
+    # Handle admin directory (with or without trailing slash)
+    RewriteRule ^admin$ admin/ [L]
+    
+    # Handle Front Controller (exclude existing files and directories)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^\.
+    
+    # Redirect all other requests to index.php
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+    
+    # Ensure Authorization header is passed along
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^api/chat/room/([0-9]+)/([a-z]+)$ api/chat/index.php?room_id=$1&action=$2 [QSA,L]
+    
+    RewriteRule ^notifications/count$ notifications/count.php [L]
+    RewriteRule ^notifications/read/([0-9]+)$ notifications/read.php?id=$1 [L]
+    RewriteRule ^notifications/mark_all_read$ notifications/mark_all_read.php [L]
+    
+
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Disable server signature
+ServerSignature Off

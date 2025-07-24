@@ -1,0 +1,4 @@
+[04-Jun-2025 05:49:00 UTC] PHP Fatal error:  Uncaught Error: Undefined constant "DB_HOST" in /home/u357014403/domains/sursawakhasi.com/public_html/test.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/u357014403/domains/sursawakhasi.com/public_html/test.php on line 19
